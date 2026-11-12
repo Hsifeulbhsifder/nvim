@@ -56,3 +56,4 @@ lua/
 - Terminal `<Esc>` exits to normal mode (both in `options.lua` and `floaterminal.lua` via `<esc><esc>`)
 - `<leader>ut` toggles typewriter/cursor-lock mode (`scrolloff` between 989 and 999)
 - Plugin updates are checked automatically but silently
+- Clipboard: over SSH, yanks use OSC 52. On segzed (when `/tmp/rex-zaeem-mbp.sock` exists), `lua/config/rex_clipboard.lua` also pushes yanks to the MacBook's clipboard via `rex -S zaeem-mbp run` in 48 KB base64 chunks (Rex caps requests at 64 KiB), through an empty `clipboard-sync` Rex session on the Mac
