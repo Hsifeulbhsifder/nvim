@@ -6,10 +6,13 @@ return {
     opts = {
       focus_after_send = false,
       diff_opts = {
-        layout = "unified",
-        open_in_new_tab = false,
+        layout = "vertical",
+        open_in_new_tab = true,
       },
       terminal = {
+        -- Rex pane when Neovim runs inside Rex (REX_BLOCK set), otherwise the snacks split.
+        -- Explicit rather than "auto" so Ghostty never gets picked.
+        provider = vim.env.REX_BLOCK and "rex" or "snacks",
         split_side = "right", -- "left" or "right"
         split_width_percentage = 0.40,
         -- Optional: shrink (or widen) the terminal while a diff is open. Defaults to
