@@ -30,7 +30,7 @@ lua/
 
 **Adding a plugin**: create a new file in `lua/plugins/` that returns a lazy.nvim spec table. LazyVim auto-imports everything under `lua/plugins/`.
 
-**`floaterminal.lua`** is a lazy spec that uses `plenary.nvim` as a dummy dependency and its `init` callback to register the `:T` command (toggling floating terminal) at startup. It is not a plugin in the traditional sense.
+**`floaterminal.lua`** is a lazy spec that uses `plenary.nvim` as a dummy dependency and its `init` callback to set up a floating terminal at startup. It is not a plugin in the traditional sense. Half of it lives outside this repo: inside Rex, the toggle key is a Rex binding (`ctrl+\` → action `floaterminal_toggle` in `~/.config/rex/init.lua`) that catches the key before Neovim sees it and opens a floating Rex layer covering 80% of the focused pane, labelled `floaterminal:<owner block id>`. Inside Rex, `floaterminal.lua` itself only emits OSC 7 on `VimEnter`/`DirChanged` (so the float starts in Neovim's cwd) and closes the float on `VimLeavePre`. Outside Rex, its `<C-\>` mapping toggles a native Neovim float.
 
 **`example.lua`** is a boilerplate reference/template file from LazyVim that is never loaded — it short-circuits with `if true then return {} end`.
 
@@ -39,13 +39,13 @@ lua/
 | Plugin | Purpose | Key bindings |
 |--------|---------|--------------|
 | `compile-mode.nvim` | Build/compile buffer | `<leader>rc` compile, `<leader>rr` recompile, `<leader>rn`/`<leader>rN` next/prev error; default command: `make -k -j$(gnproc) SOC=` |
-| `claudecode.nvim` | Claude Code integration | `<leader>ac` toggle (normal) / send selection (visual), `<leader>af` focus, `<leader>ar` resume, `<leader>aC` continue, `<leader>am` model select, `<leader>ab` add buffer, `<leader>as` add file (oil/neo-tree/etc), `<leader>aa` accept diff, `<leader>ad` deny diff |
+| `claudecode.nvim` | Claude Code integration (vertical diff layout, opened in a new tab; runs in a Rex pane when inside Rex, else snacks) | `<leader>ac` toggle (normal) / send selection (visual), `<leader>af` focus, `<leader>ar` resume, `<leader>aC` continue, `<leader>am` model select, `<leader>ab` add buffer, `<leader>as` add file (oil/neo-tree/etc), `<leader>aa` accept diff, `<leader>ad` deny diff |
 | `oil.nvim` | File explorer (default) | `-` open parent dir; `<M-h>` split select; shows hidden files; deletes go to trash; `<C-h/j/k/l>` disabled to avoid split conflicts |
 | `oil-git.nvim` | Git status decorations in oil | automatic |
 | `flash.nvim` | Motion jumps | `zk` jump, `Zk` treesitter jump; `r` remote (operator), `R` treesitter search (operator/visual), `<c-s>` toggle (cmdline) |
-| `onedarkpro.nvim` | Colorscheme | `onedark_dark` with transparency; `highlights` sets opaque, brighter `DiffAdd`/`DiffDelete`/`DiffChange`/`DiffText` so diffs (`nvim -d`, zdiff) show through the transparency |
+| `onedarkpro.nvim` | Colorscheme | `onedark_dark` with transparency; `highlights` sets opaque, brighter `DiffAdd`/`DiffDelete`/`DiffChange`/`DiffText` so diffs (`nvim -d`, zdiff, claudecode.nvim) show through the transparency |
 | `zdiff.nvim` | Multi-buffer git diff viewer | `<leader>zd` prompts for a branch to diff against (blank = uncommitted changes); diff colours come from `colourschemes.lua` |
-| floaterminal (`:T`) | Toggling floating terminal | `:T` — persists buffer across toggles |
+| floaterminal | Toggling floating terminal (floating Rex layer over the pane inside Rex, native Neovim float otherwise) | `<C-\>` opens/restores it from Neovim and minimizes it from inside the shell; the shell persists across toggles |
 
 ## Key Options
 
