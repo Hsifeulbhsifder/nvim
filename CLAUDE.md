@@ -43,8 +43,8 @@ lua/
 | `oil.nvim` | File explorer (default) | `-` open parent dir; `<M-h>` split select; shows hidden files; deletes go to trash; `<C-h/j/k/l>` disabled to avoid split conflicts |
 | `oil-git.nvim` | Git status decorations in oil | automatic |
 | `flash.nvim` | Motion jumps | `zk` jump, `Zk` treesitter jump; `r` remote (operator), `R` treesitter search (operator/visual), `<c-s>` toggle (cmdline) |
-| `onedarkpro.nvim` | Colorscheme | `onedark_dark` with transparency |
-| `zdiff.nvim` | Multi-buffer git diff viewer | `<leader>zd` prompts for a branch to diff against (blank = uncommitted changes); overrides `DiffAdd`/`DiffDelete` globally with opaque backgrounds so highlights show through onedarkpro's transparency |
+| `onedarkpro.nvim` | Colorscheme | `onedark_dark` with transparency; `highlights` sets opaque, brighter `DiffAdd`/`DiffDelete`/`DiffChange`/`DiffText` so diffs (`nvim -d`, zdiff) show through the transparency |
+| `zdiff.nvim` | Multi-buffer git diff viewer | `<leader>zd` prompts for a branch to diff against (blank = uncommitted changes); diff colours come from `colourschemes.lua` |
 | floaterminal (`:T`) | Toggling floating terminal | `:T` — persists buffer across toggles |
 
 ## Key Options

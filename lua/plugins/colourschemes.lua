@@ -7,6 +7,13 @@ return {
         options = {
           transparency = true,
         },
+        -- Opaque, brighter diff backgrounds so `nvim -d` and zdiff stay readable through the transparency
+        highlights = {
+          DiffAdd = { bg = "#2f5f37" },
+          DiffDelete = { bg = "#5a2f33" },
+          DiffChange = { bg = "#253d39" },
+          DiffText = { bg = "#2f6a5f" },
+        },
       })
       vim.cmd("colorscheme onedark_dark")
     end,

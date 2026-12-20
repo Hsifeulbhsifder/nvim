@@ -2,15 +2,8 @@ return {
   "martindur/zdiff.nvim",
   cmd = "Zdiff",
   config = function()
+    -- DiffAdd/DiffDelete colours live in colourschemes.lua so they also apply to `nvim -d`
     require("zdiff").setup({})
-
-    local function set_diff_hl()
-      vim.api.nvim_set_hl(0, "DiffAdd", { bg = "#374539" })
-      vim.api.nvim_set_hl(0, "DiffDelete", { bg = "#453737" })
-    end
-
-    set_diff_hl()
-    vim.api.nvim_create_autocmd("ColorScheme", { callback = set_diff_hl })
   end,
   keys = {
     {
