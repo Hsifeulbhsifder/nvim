@@ -44,7 +44,7 @@ lua/
 | `oil-git.nvim` | Git status decorations in oil | automatic |
 | `flash.nvim` | Motion jumps | `zk` jump, `Zk` treesitter jump; `r` remote (operator), `R` treesitter search (operator/visual), `<c-s>` toggle (cmdline) |
 | `onedarkpro.nvim` | Colorscheme | `onedark_dark` with transparency; `highlights` sets opaque, brighter `DiffAdd`/`DiffDelete`/`DiffChange`/`DiffText` so diffs (`nvim -d`, zdiff, claudecode.nvim) show through the transparency |
-| `zdiff.nvim` | Multi-buffer git diff viewer | `<leader>zd` prompts for a branch to diff against (blank = uncommitted changes); diff colours come from `colourschemes.lua` |
+| `zdiff.nvim` | Multi-buffer git diff viewer | `<leader>zd` prompts for a branch to diff against (blank = uncommitted changes). In the zdiff buffer: `<CR>` open source location, `<Tab>` expand/collapse file, `R` refresh, `q` close, `m` flip between uncommitted changes and the last `<leader>zd` branch (`main` if none). No `setup()` (the plugin has no options); mappings are set by a `FileType zdiff` autocmd. Diff colours come from `colourschemes.lua` |
 | floaterminal | Toggling floating terminal (floating Rex layer over the pane inside Rex, native Neovim float otherwise) | `<C-\>` opens/restores it from Neovim and minimizes it from inside the shell; the shell persists across toggles |
 
 ## Key Options
