@@ -5,24 +5,25 @@ return {
   ft = "markdown",
   dependencies = { "nvim-lua/plenary.nvim" },
   opts = {
+    -- Only register `:Obsidian <cmd>` (the keymaps below use it), not the old `:ObsidianFoo` commands
+    legacy_commands = false,
     workspaces = {
       {
         name = "Apple",
         path = "/Users/zaeem/Library/Mobile Documents/com~apple~icloud~applecorporate/Documents/Apple",
       },
     },
+    -- Completion comes from obsidian.nvim's built-in LSP server (obsidian-ls), which blink picks up automatically
     completion = {
-      nvim_cmp = false,
-      blink = true,
       min_chars = 2,
     },
-    picker = { name = "snacks.pick" },
+    picker = { name = "snacks.picker" },
     ui = { enable = false },
     daily_notes = {
       folder = "Daily",
       date_format = "%Y.%m.%d",
     },
-    disable_frontmatter = true,
+    frontmatter = { enabled = false },
   },
   keys = {
     { "<leader>o", nil, desc = "Obsidian" },
@@ -36,11 +37,16 @@ return {
     { "<leader>of", "<cmd>Obsidian follow_link<cr>", desc = "Follow link under cursor" },
     { "<leader>op", "<cmd>Obsidian paste_img<cr>", desc = "Paste image" },
     { "<leader>or", "<cmd>Obsidian rename<cr>", desc = "Rename note" },
-    { "gf", function()
-        if require("obsidian").util.cursor_on_markdown_link() then
+    {
+      "gf",
+      function()
+        if require("obsidian.api").cursor_link() then
           return "<cmd>Obsidian follow_link<cr>"
         end
         return "gf"
-      end, expr = true, desc = "Follow link (Obsidian-aware)" },
+      end,
+      expr = true,
+      desc = "Follow link (Obsidian-aware)",
+    },
   },
 }
